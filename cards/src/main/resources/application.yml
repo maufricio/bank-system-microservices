@@ -23,6 +23,12 @@ spring:
   config:
     import: "optional:configserver:http://localhost:8071/" # the keyword "confgserver" is the kwyword to import the config from the configserver not merely the name of our microservice of managing the secrets
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
 logging:
   pattern:
     console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
